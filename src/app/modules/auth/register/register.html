@@ -1,0 +1,43 @@
+<div class="register-container">
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+    <h2>Create Account</h2>
+
+    <!-- Name -->
+    <div class="form-group">
+      <label>Name</label>
+      <input type="text" formControlName="name" />
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" formControlName="email" />
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" formControlName="password" />
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="form-group">
+      <label>Confirm Password</label>
+      <input type="password" formControlName="confirmPassword" />
+
+      <small *ngIf="registerForm.errors?.['mismatch']">
+        Passwords do not match
+      </small>
+    </div>
+
+    <!-- Error -->
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <!-- Button -->
+    <button type="submit" [disabled]="isLoading">
+      {{ isLoading ? 'Creating...' : 'Register' }}
+    </button>
+
+  </form>
+</div>
